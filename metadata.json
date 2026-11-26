@@ -1,0 +1,6 @@
+{
+  "name": "SKY Solar Energy",
+  "description": "End-to-end residential, commercial, industrial, and agricultural solar energy solutions across Pakistan since 2001.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

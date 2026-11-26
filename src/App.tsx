@@ -1,0 +1,191 @@
+import { useEffect, useState } from 'react';
+import AboutSection from './components/AboutSection';
+import CalculatorPage from './components/CalculatorPage';
+import EnergyFlowSection from './components/EnergyFlowSection';
+import FaqSection from './components/FaqSection';
+import FooterSection from './components/FooterSection';
+import HeroSection from './components/HeroSection';
+import Navbar, { PageView } from './components/Navbar';
+import ProductsSection from './components/ProductsSection';
+import ProjectGalleryPage from './components/ProjectGalleryPage';
+import ProjectsSection from './components/ProjectsSection';
+import SolarCalculatorSection from './components/SolarCalculatorSection';
+import SolutionsSection from './components/SolutionsSection';
+import TeamPage from './components/TeamPage';
+import TestimonialsSection from './components/TestimonialsSection';
+import { PropertyCategory } from './data/skyData';
+
+function getPageFromHash(): PageView {
+  const hash = window.location.hash.toLowerCase();
+  if (hash === '#/team') return 'team';
+  if (hash === '#/calculator') return 'calculator';
+  if (hash === '#/projects') return 'projects';
+  return 'home';
+}
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<PageView>(() => getPageFromHash());
+  const [calcCategory, setCalcCategory] = useState<PropertyCategory>('Residential');
+  const [calcBill, setCalcBill] = useState<number | null>(null);
+  const [calcContext, setCalcContext] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentPage(getPageFromHash());
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const scrollToElement = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleNavigate = (page: PageView, sectionId?: string) => {
+    const targetHash =
+      page === 'team'
+        ? '#/team'
+        : page === 'calculator'
+          ? '#/calculator'
+          : page === 'projects'
+            ? '#/projects'
+            : '#/';
+
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setCurrentPage(page);
+
+    if (sectionId) {
+      window.setTimeout(() => {
+        if (sectionId === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          scrollToElement(sectionId);
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleOpenQuote = (
+    category: PropertyCategory = 'Residential',
+    suggestedBill: number | null = null,
+    contextNote: string | null = null,
+    openFullCalculatorPage = false,
+  ) => {
+    setCalcCategory(category);
+    if (suggestedBill !== null) {
+      setCalcBill(suggestedBill);
+    }
+    if (contextNote !== null) {
+      setCalcContext(contextNote);
+    }
+    if (openFullCalculatorPage) {
+      handleNavigate('calculator');
+    } else if (currentPage !== 'home') {
+      handleNavigate('calculator');
+    } else {
+      scrollToElement('calculator');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0B1628]">
+      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+
+      <main>
+        {currentPage === 'team' && (
+          <TeamPage
+            onBackHome={() => handleNavigate('home', 'top')}
+            onOpenCalculator={() => handleOpenQuote('Residential', null, null, true)}
+          />
+        )}
+
+        {currentPage === 'calculator' && (
+          <CalculatorPage
+            initialCategory={calcCategory}
+            initialBill={calcBill}
+            initialContext={calcContext}
+            onBackHome={() => handleNavigate('home', 'top')}
+          />
+        )}
+
+        {currentPage === 'projects' && (
+          <ProjectGalleryPage
+            onBackHome={() => handleNavigate('home', 'top')}
+            onEstimateSimilar={(category, bill, title) =>
+              handleOpenQuote(category, bill, title, true)
+            }
+          />
+        )}
+
+        {currentPage === 'home' && (
+          <>
+            <HeroSection
+              onExploreSolutions={() => scrollToElement('solutions')}
+              onRequestQuote={() => handleOpenQuote('Residential', null, null, true)}
+            />
+
+            <AboutSection
+              onContactTeam={() => handleOpenQuote('Residential', null, 'General Consultation')}
+              onOpenTeamPage={() => handleNavigate('team')}
+            />
+
+            <EnergyFlowSection />
+
+            <SolutionsSection
+              onSelectSolutionForQuote={(category, bill, label) =>
+                handleOpenQuote(category, bill, label, true)
+              }
+            />
+
+            <ProductsSection
+              onInquireProduct={(productName) =>
+                handleOpenQuote('Commercial', null, `Product Inquiry: ${productName}`, true)
+              }
+            />
+
+            <ProjectsSection
+              onSelectProjectSector={(sector, title) =>
+                handleOpenQuote(sector, null, `Similar to ${title} project`, true)
+              }
+              onAskMaintenance={() =>
+                handleOpenQuote(
+                  'Commercial',
+                  null,
+                  'Operation, Maintenance & Panel Cleaning',
+                  true,
+                )
+              }
+              onOpenGallery={() => handleNavigate('projects')}
+            />
+
+            <TestimonialsSection />
+
+            <FaqSection
+              onAskQuestion={() =>
+                handleOpenQuote('Residential', null, 'FAQ Engineering Question')
+              }
+            />
+
+            <SolarCalculatorSection
+              preselectedCategory={calcCategory}
+              preselectedBill={calcBill}
+              preselectedContext={calcContext}
+            />
+          </>
+        )}
+      </main>
+
+      <FooterSection
+        onTalkToTeam={() => handleOpenQuote('Residential', null, 'Direct Team Consultation', true)}
+        onNavigate={handleNavigate}
+      />
+    </div>
+  );
+}
