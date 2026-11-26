@@ -374,13 +374,83 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
   },
 ];
 
+export interface CertificationItem {
+  code: string;
+  title: string;
+  description: string;
+  logo: string;
+}
+
 export const CERTIFICATIONS: CertificationItem[] = [
-  { code: 'SECP', title: 'Securities & Exchange Commission', description: 'Registered and compliant corporate entity in Pakistan.' },
-  { code: 'FBR / NTN', title: 'Federal Board of Revenue', description: 'Active taxpayer compliant with national regulations.' },
-  { code: 'PEC', title: 'Pakistan Engineering Council', description: 'Licensed engineering adherence for technical project planning.' },
-  { code: 'GCCI', title: 'Chamber of Commerce & Industry', description: 'Active member supporting regional industrial growth.' },
-  { code: 'ISO & IEC', title: 'International Quality & Grid Standards', description: 'Quality management and electrotechnical compliance.' },
-  { code: 'TÜV · CE · RoHS', title: 'Product Safety & Sustainability', description: 'Certified global hardware tested for safety and durability.' },
+  {
+    code: 'SECP',
+    title: 'Securities & Exchange Commission of Pakistan',
+    description: 'Registered with SECP demonstrating legal corporate status and transparent operations.',
+    logo: '/assets/sky/certs/cert-secp.png',
+  },
+  {
+    code: 'FBR / NTN',
+    title: 'Federal Board of Revenue',
+    description: 'Registered with FBR and compliant with national tax regulations.',
+    logo: '/assets/sky/certs/cert-fbr.png',
+  },
+  {
+    code: 'PEC',
+    title: 'Pakistan Engineering Council',
+    description: 'PEC registration reflecting adherence to professional engineering standards.',
+    logo: '/assets/sky/certs/cert-pec.png',
+  },
+  {
+    code: 'GCCI',
+    title: 'Gujranwala Chamber of Commerce & Industry',
+    description: 'Active membership supporting regional business and industrial development.',
+    logo: '/assets/sky/certs/cert-gcci.png',
+  },
+  {
+    code: 'Quality & Safety',
+    title: 'Quality & Safety Compliance',
+    description: 'Commitment to quality workmanship, operational safety, and reliable installation.',
+    logo: '/assets/sky/certs/cert-quality-safety.png',
+  },
+  {
+    code: 'Authorized Partner',
+    title: 'Authorized Solar Partner',
+    description: 'Partnership with trusted global solar technology and equipment brands.',
+    logo: '/assets/sky/certs/cert-solar-partner.png',
+  },
+];
+
+export const INTERNATIONAL_STANDARDS: CertificationItem[] = [
+  {
+    code: 'ISO',
+    title: 'Quality Management Standards',
+    description: 'Structured project delivery and quality management discipline.',
+    logo: '/assets/sky/certs/cert-iso.png',
+  },
+  {
+    code: 'IEC',
+    title: 'International Electrotechnical Standards',
+    description: 'Compliant solar PV modules, inverters, and grid protection hardware.',
+    logo: '/assets/sky/certs/cert-iec.png',
+  },
+  {
+    code: 'CE',
+    title: 'Conformity with European Standards',
+    description: 'Certified electrical safety and electromagnetic compatibility.',
+    logo: '/assets/sky/certs/cert-ce.png',
+  },
+  {
+    code: 'TÜV',
+    title: 'Product Safety & Performance',
+    description: 'Independently tested durability under harsh weather conditions.',
+    logo: '/assets/sky/certs/cert-tuv.png',
+  },
+  {
+    code: 'RoHS',
+    title: 'Hazardous Substances Compliance',
+    description: 'Environmentally responsible, lead-free electronics manufacturing.',
+    logo: '/assets/sky/certs/cert-rohs.png',
+  },
 ];
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
@@ -438,19 +508,25 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const CLIENT_ROSTER = [
-  'The Bank of Punjab (BOP)',
-  'Pakistan State Oil (PSO)',
-  'Kinara Hotel',
-  'Sublime Sports',
-  'SK Fans',
-  'Sufi Metal Industry',
-  'Ittefaq Foods',
-  'Shelton Hotel',
-  'Al-Rai Flour Mills',
-  'Cheema Rice Mill',
-  'AK Plastics',
-  'New Al-Hilal Flour Mills',
+export interface ClientLogoItem {
+  name: string;
+  sector: string;
+  logo: string;
+}
+
+export const HAPPY_CLIENTS: ClientLogoItem[] = [
+  { name: 'The Bank of Punjab', sector: 'Banking', logo: '/assets/sky/clients/client-bop.png' },
+  { name: 'Pakistan State Oil (PSO)', sector: 'Energy', logo: '/assets/sky/clients/client-pso.png' },
+  { name: 'Kinara Hotel', sector: 'Hospitality', logo: '/assets/sky/clients/client-kinara.png' },
+  { name: 'AK Plastics', sector: 'Manufacturing', logo: '/assets/sky/clients/client-ak-plastics.png' },
+  { name: 'New Al-Hilal Flour Mills', sector: 'Agro Industry', logo: '/assets/sky/clients/client-nafm.png' },
+  { name: 'Ittefaq Foods', sector: 'Food & Poultry', logo: '/assets/sky/clients/client-ittefaq.png' },
+  { name: 'Shelton Hotel', sector: 'Hospitality', logo: '/assets/sky/clients/client-shelton.png' },
+  { name: 'Sublime', sector: 'Food & Beverage', logo: '/assets/sky/clients/client-sublime.png' },
+  { name: 'Al-Rai Flour Mills', sector: 'Agro Industry', logo: '/assets/sky/clients/client-al-rai.png' },
+  { name: 'Cheema Rice Mill', sector: 'Agro Industry', logo: '/assets/sky/clients/client-cheema.png' },
+  { name: 'SK Fans', sector: 'Manufacturing', logo: '/assets/sky/clients/client-sk-fans.png' },
+  { name: 'Commercial Partner', sector: 'Enterprise', logo: '/assets/sky/clients/client-tariq.png' },
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [

@@ -236,10 +236,20 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                       {CERTIFICATIONS.map((cert) => (
                         <div
                           key={cert.code}
-                          className="rounded-lg border border-slate-200 bg-white px-3 py-2"
+                          className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2"
                         >
-                          <p className="font-display text-xs font-bold text-[#0B1628]">{cert.code}</p>
-                          <p className="mt-0.5 text-xs text-slate-500">{cert.title}</p>
+                          <img
+                            src={cert.logo}
+                            alt={`${cert.code} logo`}
+                            referrerPolicy="no-referrer"
+                            className="h-8 w-8 shrink-0 object-contain"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate font-display text-xs font-bold text-[#0B1628]">
+                              {cert.code}
+                            </p>
+                            <p className="truncate text-[11px] text-slate-500">{cert.title}</p>
+                          </div>
                         </div>
                       ))}
                     </div>

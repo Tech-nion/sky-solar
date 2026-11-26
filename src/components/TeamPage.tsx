@@ -230,16 +230,26 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                 {CERTIFICATIONS.map((cert) => (
                   <div
                     key={cert.code}
-                    className="rounded-xl border border-slate-200 bg-white p-4"
+                    className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-bold text-[#0B1628]">
-                        {cert.code}
-                      </span>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1">
+                      <img
+                        src={cert.logo}
+                        alt={`${cert.title} logo`}
+                        referrerPolicy="no-referrer"
+                        className="max-h-full max-w-full object-contain"
+                      />
                     </div>
-                    <p className="mt-1 text-xs font-semibold text-slate-700">{cert.title}</p>
-                    <p className="mt-1 text-xs text-slate-500">{cert.description}</p>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-display text-sm font-bold text-[#0B1628]">
+                          {cert.code}
+                        </span>
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+                      </div>
+                      <p className="mt-0.5 text-xs font-semibold text-slate-700">{cert.title}</p>
+                      <p className="mt-1 text-xs text-slate-500">{cert.description}</p>
+                    </div>
                   </div>
                 ))}
               </div>

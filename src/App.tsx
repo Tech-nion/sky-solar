@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AboutSection from './components/AboutSection';
 import CalculatorPage from './components/CalculatorPage';
+import CertificationsSection from './components/CertificationsSection';
 import EnergyFlowSection from './components/EnergyFlowSection';
 import FaqSection from './components/FaqSection';
 import FooterSection from './components/FooterSection';
@@ -149,6 +150,8 @@ export default function App() {
                 handleOpenQuote('Commercial', null, `Product Inquiry: ${productName}`, true)
               }
             />
+
+            <CertificationsSection />
 
             <ProjectsSection
               onSelectProjectSector={(sector, title) =>
