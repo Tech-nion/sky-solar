@@ -85,12 +85,12 @@ export default function ProductsSection({ onInquireProduct }: ProductsSectionPro
                 className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300"
               >
                 <div>
-                  <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-white p-5">
+                  <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-white p-5 sm:h-52">
                     <img
                       src={product.image}
                       alt={product.name}
                       referrerPolicy="no-referrer"
-                      className="max-h-full w-auto object-contain"
+                      className="max-h-full max-w-full w-auto object-contain"
                     />
                   </div>
                   <div className="p-5">
@@ -126,7 +126,7 @@ export default function ProductsSection({ onInquireProduct }: ProductsSectionPro
                   src="/assets/sky/supply-tech.jpg"
                   alt="Technician performing precision solar module quality inspection"
                   referrerPolicy="no-referrer"
-                  className="h-48 w-full rounded-lg object-cover"
+                  className="aspect-[16/10] w-full rounded-lg object-cover lg:aspect-auto lg:h-52"
                 />
                 <h3 className="mt-5 font-display text-xl font-bold text-[#0B1628]">
                   Trusted supply for residential, commercial &amp; government projects

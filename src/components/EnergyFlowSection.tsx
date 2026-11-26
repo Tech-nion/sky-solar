@@ -105,7 +105,7 @@ export default function EnergyFlowSection() {
                   {index < STEPS.length - 1 && (
                     <ArrowRight
                       aria-hidden="true"
-                      className="mt-4 h-4 w-4 text-[#F2BA36] md:absolute md:top-4 md:-right-2 md:mt-0"
+                      className="mt-4 h-4 w-4 rotate-90 text-[#F2BA36] md:absolute md:top-4 md:-right-2 md:mt-0 md:rotate-0"
                     />
                   )}
                 </div>
@@ -135,12 +135,14 @@ export default function EnergyFlowSection() {
           {showAppPreview && (
             <div className="mt-6 grid items-center gap-8 border-t border-slate-200 pt-6 lg:grid-cols-12">
               <div className="flex justify-center lg:col-span-5">
-                <img
-                  src="/assets/sky/monitoring-app.jpg"
-                  alt="SKY Solar Energy mobile monitoring app displaying live solar output and battery status"
-                  referrerPolicy="no-referrer"
-                  className="max-h-80 w-auto rounded-xl border border-slate-200 object-contain"
-                />
+                <div className="flex w-full max-w-[280px] justify-center overflow-hidden rounded-2xl bg-black px-4 pt-4 shadow-md sm:max-w-[300px]">
+                  <img
+                    src="/assets/sky/monitoring-app.jpg"
+                    alt="SKY Solar Energy mobile monitoring app displaying live solar output and battery status"
+                    referrerPolicy="no-referrer"
+                    className="max-h-72 w-auto max-w-full object-contain sm:max-h-80"
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-7">

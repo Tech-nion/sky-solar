@@ -18,7 +18,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#/"
@@ -34,13 +34,13 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             referrerPolicy="no-referrer"
             className="h-8 w-auto object-contain"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-[#0B1628]">
+          <span className="font-display text-base font-bold tracking-tight text-[#0B1628] sm:text-lg">
             SKY Solar Energy
           </span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links (5 concise items) */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
           <button
             type="button"
             onClick={() => handleNav('home', 'solutions')}
@@ -111,16 +111,16 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             <button
               type="button"

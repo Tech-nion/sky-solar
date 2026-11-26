@@ -69,7 +69,7 @@ export default function ProjectsSection({
             <button
               type="button"
               onClick={() => setSelectedProject(solarFarm)}
-              className="group relative min-h-[340px] overflow-hidden rounded-xl bg-slate-900 text-left lg:col-span-5 lg:row-span-2 lg:min-h-[460px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left sm:aspect-[16/10] lg:col-span-5 lg:row-span-2 lg:aspect-auto lg:min-h-[460px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
             >
               <img
                 src={solarFarm.image}
@@ -81,12 +81,12 @@ export default function ProjectsSection({
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#081120]/90 via-[#081120]/30 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div>
                   <p className="text-xs font-semibold tracking-wider text-[#F2BA36] uppercase">
                     {solarFarm.kicker}
                   </p>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                  <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
                     {solarFarm.title}
                   </h3>
                   <p className="mt-1 text-xs text-slate-300">{solarFarm.capacity}</p>
@@ -104,7 +104,7 @@ export default function ProjectsSection({
                   key={proj.id}
                   type="button"
                   onClick={() => setSelectedProject(proj)}
-                  className="group relative min-h-[220px] overflow-hidden rounded-xl bg-slate-900 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left lg:aspect-auto lg:min-h-[220px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
                 >
                   <img
                     src={proj.image}
@@ -121,7 +121,7 @@ export default function ProjectsSection({
                       <p className="text-xs font-semibold tracking-wider text-[#F2BA36] uppercase">
                         {proj.kicker}
                       </p>
-                      <h3 className="mt-1 font-display text-xl font-bold text-white">
+                      <h3 className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
                         {proj.title}
                       </h3>
                     </div>
@@ -137,7 +137,7 @@ export default function ProjectsSection({
             <button
               type="button"
               onClick={() => setSelectedProject(rooftopSystem)}
-              className="group relative min-h-[220px] overflow-hidden rounded-xl bg-slate-900 text-left lg:col-span-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left sm:aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[220px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
             >
               <img
                 src={rooftopSystem.image}
@@ -167,9 +167,16 @@ export default function ProjectsSection({
           </div>
 
           {/* 4-Column Project Impact Metrics */}
-          <div className="mt-8 grid grid-cols-2 divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {IMPACT_STATS.map((stat) => (
-              <div key={stat.label} className="px-4 py-6 sm:px-6">
+          <div className="mt-8 grid grid-cols-2 border-y border-slate-200 sm:grid-cols-4">
+            {IMPACT_STATS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`px-4 py-5 sm:px-6 sm:py-6 ${
+                  idx % 2 === 0 ? 'border-r border-slate-200' : 'sm:border-r sm:border-slate-200'
+                } ${idx < 2 ? 'border-b border-slate-200 sm:border-b-0' : ''} ${
+                  idx === 3 ? 'sm:border-r-0' : ''
+                }`}
+              >
                 <p className="font-display text-2xl font-bold tracking-tight text-[#0B1628] tabular-nums sm:text-3xl">
                   {stat.value}
                 </p>
@@ -185,7 +192,7 @@ export default function ProjectsSection({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-white/10 bg-[#132238]">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#132238] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]">
                 <img
                   src="/assets/sky/maintenance-tech.jpg"
                   alt="SKY Solar Energy technician performing preventive inspection and cleaning on solar panels"
@@ -253,7 +260,7 @@ export default function ProjectsSection({
             className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-56 w-full bg-slate-900">
+            <div className="relative aspect-[16/10] w-full bg-slate-900 sm:aspect-auto sm:h-64">
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}

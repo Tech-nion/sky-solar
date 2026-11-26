@@ -167,7 +167,7 @@ export default function ProjectGalleryPage({
                   onClick={() => setSelectedIndex(index)}
                   className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
                 >
-                  <div className="relative h-56 w-full overflow-hidden bg-slate-900">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -218,7 +218,7 @@ export default function ProjectGalleryPage({
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl bg-[#0B1628] p-8 text-white sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl bg-[#0B1628] p-6 text-white sm:flex-row sm:items-center sm:p-8">
             <div>
               <h2 className="font-display text-2xl font-bold">
                 Planning a residential, commercial, or industrial solar plant?
@@ -253,7 +253,7 @@ export default function ProjectGalleryPage({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Large Lightbox Media */}
-            <div className="relative h-64 w-full bg-slate-900 sm:h-88">
+            <div className="relative aspect-[16/10] w-full bg-slate-900 sm:aspect-auto sm:h-[360px]">
               <img
                 src={activeProject.image}
                 alt={activeProject.title}

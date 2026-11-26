@@ -250,21 +250,21 @@ export default function SolarCalculatorSection({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <a
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0B1628] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162642]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1628] px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#162642] sm:flex-1 sm:px-5 sm:whitespace-nowrap"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#F2BA36]" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 shrink-0 text-[#F2BA36]" aria-hidden="true" />
                       <span>Send to {selectedOffice.city} team on WhatsApp</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                      className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto"
                     >
                       <Copy className="h-4 w-4" aria-hidden="true" />
                       <span>{copied ? 'Copied' : 'Copy summary'}</span>
@@ -362,7 +362,7 @@ export default function SolarCalculatorSection({
                   </div>
 
                   {/* Contact Name, Phone & Regional Office */}
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="grid gap-4 md:grid-cols-3">
                     <div>
                       <label htmlFor="client-name" className="text-xs font-semibold text-[#0B1628]">
                         Your name

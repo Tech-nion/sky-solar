@@ -20,7 +20,7 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Authentic Office Visual */}
           <div className="relative lg:col-span-5">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
               {!imgError ? (
                 <img
                   src="/assets/sky/office-reception.jpg"
@@ -30,7 +30,7 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-sky-50 p-8 text-center">
+                <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-sky-50 p-8 text-center">
                   <Sun className="h-10 w-10 text-sky-600" aria-hidden="true" />
                   <p className="mt-3 font-display text-lg font-semibold text-[#0B1628]">
                     SKY Solar Energy Head Office
@@ -39,7 +39,7 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                 </div>
               )}
 
-              <div className="absolute right-4 bottom-4 left-4 rounded-lg bg-[#F2BA36] p-4 shadow-sm sm:left-auto sm:max-w-[240px]">
+              <div className="absolute right-3 bottom-3 left-3 rounded-lg bg-[#F2BA36] p-3.5 shadow-sm sm:right-4 sm:bottom-4 sm:left-auto sm:max-w-[240px] sm:p-4">
                 <div className="flex items-start gap-2.5">
                   <Sun className="mt-0.5 h-5 w-5 shrink-0 text-[#0B1628]" aria-hidden="true" />
                   <p className="font-display text-sm font-bold leading-snug text-[#0B1628]">

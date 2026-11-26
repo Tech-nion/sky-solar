@@ -65,7 +65,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <div className="h-full min-h-[300px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+              <div className="aspect-[4/3] max-h-[380px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:max-h-none lg:min-h-[340px]">
                 <img
                   src={ceo.image}
                   alt={`${ceo.name} — ${ceo.role}`}
@@ -112,7 +112,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                     src={leader.image}
                     alt={`${leader.name} — ${leader.role}`}
                     referrerPolicy="no-referrer"
-                    className="h-36 w-full shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-32"
+                    className="aspect-[4/3] w-full shrink-0 rounded-lg object-cover object-top sm:aspect-auto sm:h-32 sm:w-32"
                   />
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-sky-700 uppercase">
@@ -156,7 +156,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                   src="/assets/sky/team-group.jpg"
                   alt="SKY Solar Energy engineering and field installation crew in branded uniforms and safety helmets"
                   referrerPolicy="no-referrer"
-                  className="h-72 w-full object-cover object-center sm:h-80"
+                  className="aspect-[16/10] w-full object-cover object-center lg:aspect-auto lg:h-80"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                 key={member.name}
                 className="overflow-hidden rounded-xl border border-slate-200 bg-white"
               >
-                <div className="h-64 w-full bg-slate-100">
+                <div className="aspect-[4/3] w-full bg-slate-100 sm:aspect-[16/10] md:aspect-[4/3]">
                   <img
                     src={member.image}
                     alt={`${member.name} — ${member.role}`}
@@ -257,7 +257,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl bg-[#0B1628] p-8 text-white sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl bg-[#0B1628] p-6 text-white sm:flex-row sm:items-center sm:p-8">
             <div>
               <h3 className="font-display text-2xl font-bold">
                 Ready to plan your solar installation with our engineers?

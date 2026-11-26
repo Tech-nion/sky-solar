@@ -280,14 +280,14 @@ export default function CalculatorPage({
             <div
               role="tablist"
               aria-label="Calculator input mode"
-              className="inline-flex shrink-0 gap-1 self-start rounded-lg bg-white/10 p-1 md:self-auto"
+              className="flex w-full shrink-0 gap-1 rounded-lg bg-white/10 p-1 sm:inline-flex sm:w-auto"
             >
               <button
                 role="tab"
                 aria-selected={mode === 'bill'}
                 type="button"
                 onClick={() => setMode('bill')}
-                className={`whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex-1 whitespace-nowrap rounded-md px-3 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:px-3.5 sm:text-sm ${
                   mode === 'bill'
                     ? 'bg-[#F2BA36] text-[#0B1628]'
                     : 'text-slate-200 hover:text-white'
@@ -300,7 +300,7 @@ export default function CalculatorPage({
                 aria-selected={mode === 'appliances'}
                 type="button"
                 onClick={() => setMode('appliances')}
-                className={`whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex-1 whitespace-nowrap rounded-md px-3 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:px-3.5 sm:text-sm ${
                   mode === 'appliances'
                     ? 'bg-[#F2BA36] text-[#0B1628]'
                     : 'text-slate-200 hover:text-white'
@@ -519,20 +519,20 @@ export default function CalculatorPage({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0B1628] px-4 py-3 text-sm font-semibold text-white hover:bg-[#162642]"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1628] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#162642] sm:flex-1 sm:whitespace-nowrap"
                       >
-                        <MessageCircle className="h-4 w-4 text-[#F2BA36]" aria-hidden="true" />
+                        <MessageCircle className="h-4 w-4 shrink-0 text-[#F2BA36]" aria-hidden="true" />
                         <span>Send to {selectedOffice.city} on WhatsApp</span>
                       </a>
                       <button
                         type="button"
                         onClick={handleCopy}
-                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
                       >
                         <Copy className="h-4 w-4" aria-hidden="true" />
                         <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -549,7 +549,7 @@ export default function CalculatorPage({
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-3">
+                    <div className="grid gap-4 md:grid-cols-3">
                       <div>
                         <label htmlFor="page-name" className="text-xs font-semibold text-[#0B1628]">
                           Full name
@@ -632,7 +632,7 @@ export default function CalculatorPage({
 
             {/* Right Panel: Live Engineering Summary */}
             <div className="lg:col-span-5">
-              <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7 lg:sticky lg:top-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F2BA36] text-[#0B1628]">
                     <Sun className="h-5 w-5" aria-hidden="true" />
