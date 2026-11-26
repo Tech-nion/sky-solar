@@ -8,6 +8,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import {
   FEATURED_PROJECTS,
@@ -15,6 +16,7 @@ import {
   ProjectItem,
   PropertyCategory,
 } from '../data/skyData';
+import { AnimatedMetric, EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 
 interface ProjectsSectionProps {
   onSelectProjectSector: (sector: PropertyCategory, projectTitle: string) => void;
@@ -39,7 +41,7 @@ export default function ProjectsSection({
       {/* Portfolio Bento Section */}
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
                 Our work
@@ -61,13 +63,18 @@ export default function ProjectsSection({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Asymmetric Bento Grid */}
           <div className="mt-10 grid gap-4 lg:grid-cols-12">
             {/* Large Left Feature */}
-            <button
+            <motion.button
               type="button"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              whileHover={{ y: -4 }}
               onClick={() => setSelectedProject(solarFarm)}
               className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left sm:aspect-[16/10] lg:col-span-5 lg:row-span-2 lg:aspect-auto lg:min-h-[460px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
             >
@@ -95,14 +102,19 @@ export default function ProjectsSection({
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-            </button>
+            </motion.button>
 
             {/* Top-Right Two Cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {[cityRooftop, homeSolar].map((proj) => (
-                <button
+              {[cityRooftop, homeSolar].map((proj, idx) => (
+                <motion.button
                   key={proj.id}
                   type="button"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.5, delay: 0.08 + idx * 0.08, ease: EASE_OUT_EXPO }}
+                  whileHover={{ y: -4 }}
                   onClick={() => setSelectedProject(proj)}
                   className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left lg:aspect-auto lg:min-h-[220px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
                 >
@@ -129,13 +141,18 @@ export default function ProjectsSection({
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
-                </button>
+                </motion.button>
               ))}
             </div>
 
             {/* Bottom-Right Wide Card */}
-            <button
+            <motion.button
               type="button"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
+              whileHover={{ y: -4 }}
               onClick={() => setSelectedProject(rooftopSystem)}
               className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900 text-left sm:aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[220px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
             >
@@ -163,14 +180,18 @@ export default function ProjectsSection({
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-            </button>
+            </motion.button>
           </div>
 
           {/* 4-Column Project Impact Metrics */}
           <div className="mt-8 grid grid-cols-2 border-y border-slate-200 sm:grid-cols-4">
             {IMPACT_STATS.map((stat, idx) => (
-              <div
+              <motion.div
                 key={stat.label}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
                 className={`px-4 py-5 sm:px-6 sm:py-6 ${
                   idx % 2 === 0 ? 'border-r border-slate-200' : 'sm:border-r sm:border-slate-200'
                 } ${idx < 2 ? 'border-b border-slate-200 sm:border-b-0' : ''} ${
@@ -178,10 +199,10 @@ export default function ProjectsSection({
                 }`}
               >
                 <p className="font-display text-2xl font-bold tracking-tight text-[#0B1628] tabular-nums sm:text-3xl">
-                  {stat.value}
+                  <AnimatedMetric value={stat.value} />
                 </p>
                 <p className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">{stat.label}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -191,7 +212,7 @@ export default function ProjectsSection({
       <section className="bg-[#0B1628] py-16 text-white sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-6">
+            <Reveal x={-24} y={0} className="lg:col-span-6">
               <div className="aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#132238] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]">
                 <img
                   src="/assets/sky/maintenance-tech.jpg"
@@ -200,9 +221,9 @@ export default function ProjectsSection({
                   className="h-full w-full object-cover"
                 />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-col justify-center lg:col-span-6">
+            <Reveal delay={0.1} className="flex flex-col justify-center lg:col-span-6">
               <p className="text-xs font-semibold tracking-wider text-[#F2BA36] uppercase">
                 Care beyond installation
               </p>
@@ -242,24 +263,33 @@ export default function ProjectsSection({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Project Case Study Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081120]/70 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#081120]/70 p-4 backdrop-blur-xs"
+            onClick={() => setSelectedProject(null)}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="relative aspect-[16/10] w-full bg-slate-900 sm:aspect-auto sm:h-64">
               <img
                 src={selectedProject.image}
@@ -338,9 +368,10 @@ export default function ProjectsSection({
                 </button>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

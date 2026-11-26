@@ -1,6 +1,8 @@
 import { ArrowRight, CheckCircle2, Copy, MessageCircle, Sun } from 'lucide-react';
+import { motion } from 'motion/react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { OFFICES, PropertyCategory } from '../data/skyData';
+import { Reveal } from './MotionPrimitives';
 
 interface SolarCalculatorSectionProps {
   preselectedCategory: PropertyCategory;
@@ -157,7 +159,7 @@ export default function SolarCalculatorSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Explanation + Live Engineering Output */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
               Solar estimate
             </p>
@@ -212,10 +214,10 @@ export default function SolarCalculatorSection({
                 <strong className="font-semibold text-[#0B1628]">No guesswork.</strong> Final sizing and investment require a load review and physical site assessment.
               </span>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Interactive Assessment Form */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
               <div className="flex items-start gap-3.5 border-b border-slate-100 pb-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F2BA36] text-[#0B1628]">
@@ -232,7 +234,11 @@ export default function SolarCalculatorSection({
               </div>
 
               {submittedRef ? (
-                <div className="mt-6 space-y-5">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="mt-6 space-y-5"
+                >
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5">
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
@@ -278,7 +284,7 @@ export default function SolarCalculatorSection({
                   >
                     Edit bill or calculate another property
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                   {/* Monthly Bill */}
@@ -434,13 +440,15 @@ export default function SolarCalculatorSection({
                     </p>
                   )}
 
-                  <button
+                  <motion.button
                     type="submit"
+                    whileHover={{ scale: 1.015, y: -1 }}
+                    whileTap={{ scale: 0.985 }}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1628] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#162642] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
                   >
                     <span>Request my assessment</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </motion.button>
 
                   <p className="text-center text-xs text-slate-500">
                     Your details can also be dispatched directly via WhatsApp to our {selectedOffice.city} engineering desk.
@@ -448,7 +456,7 @@ export default function SolarCalculatorSection({
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -10,8 +10,10 @@ import {
   RotateCcw,
   Sun,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { FormEvent, useMemo, useState } from 'react';
 import { OFFICES, PropertyCategory } from '../data/skyData';
+import { EASE_OUT_EXPO } from './MotionPrimitives';
 
 interface CalculatorPageProps {
   initialCategory?: PropertyCategory;
@@ -618,13 +620,15 @@ export default function CalculatorPage({
                       </p>
                     )}
 
-                    <button
+                    <motion.button
                       type="submit"
+                      whileHover={{ scale: 1.015, y: -1 }}
+                      whileTap={{ scale: 0.985 }}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1628] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162642]"
                     >
                       <span>Generate formal assessment</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    </motion.button>
                   </form>
                 )}
               </div>
@@ -649,9 +653,17 @@ export default function CalculatorPage({
 
                 <div className="mt-6">
                   <p className="text-xs text-slate-500">Suggested Solar Array Capacity</p>
-                  <p className="mt-1 font-display text-4xl font-bold tracking-tight text-[#0B1628] tabular-nums">
-                    {sizing.recommendedKw > 0 ? `${sizing.recommendedKw} kW` : '—'}
-                  </p>
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={sizing.recommendedKw}
+                      initial={{ opacity: 0.6, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                      className="mt-1 font-display text-4xl font-bold tracking-tight text-[#0B1628] tabular-nums"
+                    >
+                      {sizing.recommendedKw > 0 ? `${sizing.recommendedKw} kW` : '—'}
+                    </motion.p>
+                  </AnimatePresence>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3.5">

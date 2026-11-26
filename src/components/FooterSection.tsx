@@ -1,5 +1,7 @@
 import { ArrowUpRight, Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { motion } from 'motion/react';
 import { OFFICES } from '../data/skyData';
+import { EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 import { PageView } from './Navbar';
 
 interface FooterSectionProps {
@@ -12,7 +14,7 @@ export default function FooterSection({ onTalkToTeam, onNavigate }: FooterSectio
     <footer id="contact" className="bg-[#081120] text-white">
       {/* Ready to Explore CTA Band */}
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-20">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-wider text-[#F2BA36] uppercase">
               Let’s talk solar
@@ -22,20 +24,29 @@ export default function FooterSection({ onTalkToTeam, onNavigate }: FooterSectio
             </h2>
           </div>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.96 }}
             onClick={onTalkToTeam}
             className="inline-flex items-center gap-2 self-start whitespace-nowrap shrink-0 rounded-lg bg-[#F2BA36] px-5 py-3 text-sm font-semibold text-[#0B1628] transition-colors hover:bg-[#e5ad27] sm:self-auto"
           >
             <span>Talk to our team</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+          </motion.button>
+        </Reveal>
 
         {/* 3 Regional Offices */}
         <div className="grid gap-8 border-b border-white/10 py-12 md:grid-cols-3">
-          {OFFICES.map((office) => (
-            <div key={office.id} className="space-y-3">
+          {OFFICES.map((office, idx) => (
+            <motion.div
+              key={office.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+              className="space-y-3"
+            >
               <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#F2BA36] uppercase">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{office.label}</span>
@@ -61,7 +72,7 @@ export default function FooterSection({ onTalkToTeam, onNavigate }: FooterSectio
                   <span className="tabular-nums">WhatsApp {office.whatsapp}</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

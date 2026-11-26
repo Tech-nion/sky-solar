@@ -1,6 +1,8 @@
 import { ArrowRight, Award, CheckCircle2, Quote, Sun, Users } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { CERTIFICATIONS, CORE_VALUES, TEAM_MEMBERS } from '../data/skyData';
+import { EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 
 interface AboutSectionProps {
   onContactTeam: () => void;
@@ -19,7 +21,7 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
         {/* Top Interactive Split */}
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Authentic Office Visual */}
-          <div className="relative lg:col-span-5">
+          <Reveal x={-24} y={0} className="relative lg:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
               {!imgError ? (
                 <img
@@ -39,16 +41,22 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                 </div>
               )}
 
-              <div className="absolute right-3 bottom-3 left-3 rounded-lg bg-[#F2BA36] p-3.5 shadow-sm sm:right-4 sm:bottom-4 sm:left-auto sm:max-w-[240px] sm:p-4">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
+                className="absolute right-3 bottom-3 left-3 rounded-lg bg-[#F2BA36] p-3.5 shadow-sm sm:right-4 sm:bottom-4 sm:left-auto sm:max-w-[240px] sm:p-4"
+              >
                 <div className="flex items-start gap-2.5">
                   <Sun className="mt-0.5 h-5 w-5 shrink-0 text-[#0B1628]" aria-hidden="true" />
                   <p className="font-display text-sm font-bold leading-snug text-[#0B1628]">
                     Local expertise. Long-term value.
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Editorial Copy & Interactive Tabs */}
           <div className="flex flex-col justify-between lg:col-span-7">
@@ -107,9 +115,18 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                 </button>
               </div>
 
-              {/* Tab Panel 1: Overview */}
-              {activeTab === 'overview' && (
-                <div className="mt-6 space-y-6">
+              {/* Animated Tab Content */}
+              <AnimatePresence mode="wait">
+                {/* Tab Panel 1: Overview */}
+                {activeTab === 'overview' && (
+                  <motion.div
+                    key="overview"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                    className="mt-6 space-y-6"
+                  >
                   <div className="space-y-4 text-base leading-relaxed text-slate-600">
                     <p>
                       We help homes, businesses, industries, and agricultural customers across Pakistan reduce electricity costs with dependable solar systems designed for their specific load requirements.
@@ -148,12 +165,19 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                       </div>
                     </div>
                   </div>
-                </div>
-              )}
+                  </motion.div>
+                )}
 
-              {/* Tab Panel 2: Leadership & Team */}
-              {activeTab === 'team' && (
-                <div className="mt-6 space-y-5">
+                {/* Tab Panel 2: Leadership & Team */}
+                {activeTab === 'team' && (
+                  <motion.div
+                    key="team"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                    className="mt-6 space-y-5"
+                  >
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                     <div className="flex items-start gap-3">
                       <Quote className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" aria-hidden="true" />
@@ -189,12 +213,19 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
+                  </motion.div>
+                )}
 
-              {/* Tab Panel 3: Mission & Credentials */}
-              {activeTab === 'credentials' && (
-                <div className="mt-6 space-y-5">
+                {/* Tab Panel 3: Mission & Credentials */}
+                {activeTab === 'credentials' && (
+                  <motion.div
+                    key="credentials"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                    className="mt-6 space-y-5"
+                  >
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
                       <p className="text-xs font-semibold tracking-wider text-sky-700 uppercase">
@@ -254,8 +285,9 @@ export default function AboutSection({ onContactTeam, onOpenTeamPage }: AboutSec
                       ))}
                     </div>
                   </div>
-                </div>
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-slate-100 pt-5">

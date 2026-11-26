@@ -1,6 +1,8 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { FAQ_ITEMS, FaqCategory } from '../data/skyData';
+import { EASE_OUT_EXPO, Reveal } from './MotionPrimitives';
 
 interface FaqSectionProps {
   onAskQuestion: () => void;
@@ -35,7 +37,7 @@ export default function FaqSection({ onAskQuestion }: FaqSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Intro, Category Tabs & Direct Escalation */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="text-xs font-semibold tracking-wider text-sky-700 uppercase">
               Frequently asked questions
             </p>
@@ -83,10 +85,10 @@ export default function FaqSection({ onAskQuestion }: FaqSectionProps) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Accessible Accordion List */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7">
             <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
               {visibleFaqs.map((faq, index) => {
                 const isOpen = openId === faq.id;
@@ -123,28 +125,36 @@ export default function FaqSection({ onAskQuestion }: FaqSectionProps) {
                       >
                         <ChevronDown
                           aria-hidden="true"
-                          className={`h-4 w-4 transition-transform duration-150 ${
+                          className={`h-4 w-4 transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
                       </span>
                     </button>
 
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        className="mt-3 pr-10 text-sm leading-relaxed text-slate-600 sm:text-base"
-                      >
-                        {faq.answer}
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-3 pr-10 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            {faq.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

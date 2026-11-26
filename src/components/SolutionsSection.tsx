@@ -11,6 +11,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import {
   PROJECT_PROCESS,
@@ -18,6 +19,7 @@ import {
   SOLAR_SOLUTIONS,
   SolutionItem,
 } from '../data/skyData';
+import { EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 
 interface SolutionsSectionProps {
   onSelectSolutionForQuote: (category: PropertyCategory, suggestedBill: number, label: string) => void;
@@ -39,7 +41,7 @@ export default function SolutionsSection({ onSelectSolutionForQuote }: Solutions
   return (
     <section id="solutions" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
               Solar solutions
@@ -51,24 +53,30 @@ export default function SolutionsSection({ onSelectSolutionForQuote }: Solutions
           <p className="max-w-xs text-sm text-slate-600">
             Choose a system that fits your property, energy demand, and plans for reliable power.
           </p>
-        </div>
+        </Reveal>
 
         {/* 6 Numbered Solutions Grid */}
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SOLAR_SOLUTIONS.map((item) => {
+          {SOLAR_SOLUTIONS.map((item, idx) => {
             const Icon = ICON_MAP[item.id] ?? Sun;
             const isMaintenance = item.id === 'maintenance';
             return (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE_OUT_EXPO }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => setSelectedSolution(item)}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 text-left transition-all duration-150 hover:border-slate-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 text-left transition-shadow duration-200 hover:border-slate-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1628]"
               >
                 <div>
                   <div className="flex items-start justify-between">
                     <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+                      className={`flex h-10 w-10 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${
                         isMaintenance
                           ? 'bg-amber-50 text-amber-700'
                           : 'bg-emerald-50 text-emerald-700'
@@ -95,7 +103,7 @@ export default function SolutionsSection({ onSelectSolutionForQuote }: Solutions
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -132,34 +140,61 @@ export default function SolutionsSection({ onSelectSolutionForQuote }: Solutions
             </div>
           </div>
 
-          {showProcess && (
-            <div className="mt-6 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-              {PROJECT_PROCESS.map((step) => (
-                <div key={step.number} className="rounded-lg border border-slate-200 bg-white p-4">
-                  <p className="font-mono text-xs font-semibold text-sky-700 tabular-nums">
-                    {step.number}. {step.title}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.description}</p>
+          <AnimatePresence>
+            {showProcess && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+                className="overflow-hidden"
+              >
+                <div className="mt-6 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {PROJECT_PROCESS.map((step, i) => (
+                    <motion.div
+                      key={step.number}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: i * 0.05, ease: EASE_OUT_EXPO }}
+                      className="rounded-lg border border-slate-200 bg-white p-4"
+                    >
+                      <p className="font-mono text-xs font-semibold text-sky-700 tabular-nums">
+                        {step.number}. {step.title}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                        {step.description}
+                      </p>
+                    </motion.div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
       {/* Solution Detail Modal */}
-      {selectedSolution && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="solution-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081120]/65 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedSolution(null)}
-        >
-          <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {selectedSolution && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="solution-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#081120]/65 p-4 backdrop-blur-xs"
+            onClick={() => setSelectedSolution(null)}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-xs font-semibold text-sky-700">
@@ -243,9 +278,10 @@ export default function SolutionsSection({ onSelectSolutionForQuote }: Solutions
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 }

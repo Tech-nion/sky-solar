@@ -1,6 +1,8 @@
 import { ArrowRight, CheckCircle2, PackageCheck, ShieldCheck, Truck } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { CERTIFICATIONS, PRODUCTS_CATALOG, ProductItem } from '../data/skyData';
+import { EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 
 interface ProductsSectionProps {
   onInquireProduct: (productName: string) => void;
@@ -77,49 +79,69 @@ export default function ProductsSection({ onInquireProduct }: ProductsSectionPro
         </div>
 
         {/* Product Grid */}
-        {activeTab !== 'supply' ? (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProducts.map((product) => (
-              <article
-                key={product.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300"
-              >
-                <div>
-                  <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-white p-5 sm:h-52">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                      className="max-h-full max-w-full w-auto object-contain"
-                    />
+        <AnimatePresence mode="wait">
+          {activeTab !== 'supply' ? (
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {filteredProducts.map((product, idx) => (
+                <motion.article
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
+                  whileHover={{ y: -5 }}
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-200 hover:border-slate-300 hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex h-48 items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-5 sm:h-52">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        referrerPolicy="no-referrer"
+                        className="max-h-full max-w-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <p className="text-xs font-medium text-sky-700">{product.specLabel}</p>
+                      <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B1628]">
+                        {product.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        {product.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="p-5">
-                    <p className="text-xs font-medium text-sky-700">{product.specLabel}</p>
-                    <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B1628]">
-                      {product.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {product.description}
-                    </p>
-                  </div>
-                </div>
 
-                <div className="border-t border-slate-100 px-5 py-3.5">
-                  <button
-                    type="button"
-                    onClick={() => onInquireProduct(product.name)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1628] transition-colors hover:text-sky-700"
-                  >
-                    <span>Inquire for availability &amp; sizing</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          /* Trading & Supply + Standards Panel */
-          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+                  <div className="border-t border-slate-100 px-5 py-3.5">
+                    <button
+                      type="button"
+                      onClick={() => onInquireProduct(product.name)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1628] transition-colors hover:text-sky-700"
+                    >
+                      <span>Inquire for availability &amp; sizing</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
+          ) : (
+            /* Trading & Supply + Standards Panel */
+            <motion.div
+              key="supply"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              className="mt-10 grid gap-6 lg:grid-cols-12"
+            >
             <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 lg:col-span-5">
               <div>
                 <img
@@ -213,8 +235,9 @@ export default function ProductsSection({ onInquireProduct }: ProductsSectionPro
                 </button>
               </div>
             </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

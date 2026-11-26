@@ -1,10 +1,12 @@
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, Quote, Users } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   CERTIFICATIONS,
   CORE_VALUES,
   HERO_STATS,
   TEAM_MEMBERS,
 } from '../data/skyData';
+import { AnimatedMetric, EASE_OUT_EXPO, Reveal, VIEWPORT_ONCE } from './MotionPrimitives';
 
 interface TeamPageProps {
   onBackHome: () => void;
@@ -44,16 +46,19 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
             </div>
 
             <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:pt-0">
-              {HERO_STATS.map((stat) => (
-                <div
+              {HERO_STATS.map((stat, idx) => (
+                <motion.div
                   key={stat.label}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.45, delay: 0.1 + idx * 0.08, ease: EASE_OUT_EXPO }}
                   className="rounded-xl border border-white/10 bg-white/5 p-4"
                 >
                   <p className="font-display text-2xl font-bold text-white tabular-nums">
-                    {stat.value}
+                    <AnimatedMetric value={stat.value} />
                   </p>
                   <p className="mt-1 text-xs text-slate-300">{stat.label}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -103,10 +108,15 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
             </h2>
 
             <div className="mt-6 grid gap-6 md:grid-cols-2">
-              {executiveDirectors.map((leader) => (
-                <article
+              {executiveDirectors.map((leader, idx) => (
+                <motion.article
                   key={leader.name}
-                  className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+                  whileHover={{ y: -4 }}
+                  className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md sm:flex-row sm:items-center"
                 >
                   <img
                     src={leader.image}
@@ -123,7 +133,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{leader.bio}</p>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
@@ -134,7 +144,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
       <section className="border-y border-slate-200/80 bg-[#F3F6F3] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <Reveal className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
                 Qualified engineers &amp; field crew
               </p>
@@ -148,9 +158,9 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                 <Users className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
                 <span>In-house electrical, structural, and software monitoring specialists</span>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
+            <Reveal delay={0.1} className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <img
                   src="/assets/sky/team-group.jpg"
@@ -159,15 +169,20 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                   className="aspect-[16/10] w-full object-cover object-center lg:aspect-auto lg:h-80"
                 />
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Engineering Specialists Grid */}
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {engineeringTeam.map((member) => (
-              <article
+            {engineeringTeam.map((member, idx) => (
+              <motion.article
                 key={member.name}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+                whileHover={{ y: -5 }}
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md"
               >
                 <div className="aspect-[4/3] w-full bg-slate-100 sm:aspect-[16/10] md:aspect-[4/3]">
                   <img
@@ -186,7 +201,7 @@ export default function TeamPage({ onBackHome, onOpenCalculator }: TeamPageProps
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{member.bio}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
