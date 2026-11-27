@@ -18,7 +18,12 @@ import TeamPage from './components/TeamPage';
 import TestimonialsSection from './components/TestimonialsSection';
 import { PropertyCategory } from './data/skyData';
 
-function getPageFromHash(): PageView {
+function getPageFromLocation(): PageView {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (path === '/team') return 'team';
+  if (path === '/calculator') return 'calculator';
+  if (path === '/projects') return 'projects';
+
   const hash = window.location.hash.toLowerCase();
   if (hash === '#/team') return 'team';
   if (hash === '#/calculator') return 'calculator';
@@ -27,17 +32,21 @@ function getPageFromHash(): PageView {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageView>(() => getPageFromHash());
+  const [currentPage, setCurrentPage] = useState<PageView>(() => getPageFromLocation());
   const [calcCategory, setCalcCategory] = useState<PropertyCategory>('Residential');
   const [calcBill, setCalcBill] = useState<number | null>(null);
   const [calcContext, setCalcContext] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setCurrentPage(getPageFromHash());
+    const handleLocationChange = () => {
+      setCurrentPage(getPageFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
   }, []);
 
   const scrollToElement = (id: string) => {
@@ -48,17 +57,18 @@ export default function App() {
   };
 
   const handleNavigate = (page: PageView, sectionId?: string) => {
-    const targetHash =
+    const targetPath =
       page === 'team'
-        ? '#/team'
+        ? '/team'
         : page === 'calculator'
-          ? '#/calculator'
+          ? '/calculator'
           : page === 'projects'
-            ? '#/projects'
-            : '#/';
+            ? '/projects'
+            : '/';
 
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+    const currentPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    if (currentPath !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
     }
     setCurrentPage(page);
 

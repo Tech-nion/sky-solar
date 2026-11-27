@@ -34,7 +34,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
-          href="#/"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home', 'top');
